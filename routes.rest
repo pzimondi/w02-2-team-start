@@ -1,0 +1,91 @@
+### GET all temples - valid apiKey (expect 200)
+GET http://localhost:3001/temples
+apiKey: Ezl0961tEpx2UxTZ5v2uKFK91qdNAr5npRlMT1zLcE3Mg68Xwaj3N8Dyp1R8IvFenrVwHRllOUxF0Og00l0m9NcaYMtH6Bpgdv7N
+
+###
+
+### GET all temples - wrong apiKey (expect 401)
+GET http://localhost:3001/temples
+apiKey: wrongkey
+
+###
+
+### GET single temple - valid id (expect 200)
+GET http://localhost:3001/temples/1
+apiKey: Ezl0961tEpx2UxTZ5v2uKFK91qdNAr5npRlMT1zLcE3Mg68Xwaj3N8Dyp1R8IvFenrVwHRllOUxF0Og00l0m9NcaYMtH6Bpgdv7N
+
+###
+
+### GET single temple - non-numeric id (expect 400)
+GET http://localhost:3001/temples/abc
+apiKey: Ezl0961tEpx2UxTZ5v2uKFK91qdNAr5npRlMT1zLcE3Mg68Xwaj3N8Dyp1R8IvFenrVwHRllOUxF0Og00l0m9NcaYMtH6Bpgdv7N
+
+###
+
+### POST - valid body (expect 201)
+POST http://localhost:3001/temples
+Content-Type: application/json
+
+{
+  "temple_id": 999,
+  "name": "Test Temple",
+  "location": "Test City, TS",
+  "dedicated": "2024",
+  "additionalInfo": false
+}
+
+###
+
+### POST - missing required fields (expect 412)
+POST http://localhost:3001/temples
+Content-Type: application/json
+
+{
+  "dedicated": "2024"
+}
+
+###
+
+### PUT - valid update (expect 204)
+PUT http://localhost:3001/temples/REPLACE_WITH_MONGO_ID
+Content-Type: application/json
+
+{
+  "temple_id": 999,
+  "name": "Updated Temple",
+  "location": "Updated City, UT",
+  "dedicated": "2025",
+  "additionalInfo": true
+}
+
+###
+
+### PUT - missing fields (expect 412)
+PUT http://localhost:3001/temples/REPLACE_WITH_MONGO_ID
+Content-Type: application/json
+
+{
+  "name": "Only Name"
+}
+
+###
+
+### DELETE - valid (expect 204)
+DELETE http://localhost:3001/temples/REPLACE_WITH_MONGO_ID
+
+###
+
+### DELETE - non-existent id (expect 404)
+DELETE http://localhost:3001/temples/000000000000000000000000
+```
+
+---
+
+## Step 4: How to Send a Request
+
+1. Open `routes.rest` in VS Code
+2. You will see a **"Send Request"** link appear above each `###` block like this:
+```
+Send Request
+### GET all temples - valid apiKey (expect 200)
+GET http://localhost:3001/temples
